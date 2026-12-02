@@ -1,115 +1,83 @@
-# Pertemuan 11 - Analisis Kebutuhan Data dan Dasar MySQL Satu Tabel
+## Pertemuan-11
 
-Mata Kuliah: Pemrograman Web Dasar (IS205)
-NIM: 2622500042
-Alamat uji: `http://localhost/pwd/2622500042-PWD-SI1J-2526O/pertemuan-11/index.php`
+Pada P11, kegiatan yang saya lakukan meliputi:
 
-Ringkasan: aplikasi profil dari P10 dihubungkan ke MySQL menggunakan MySQLi. Data kontak diambil dari tabel `tbl_kontak_2622500042` dengan operasi READ (`SELECT`) dan ditampilkan di halaman web.
+1. Menjadikan P10 sebagai dasar pengembangan P11
 
-## Struktur Berkas
+Menyalin seluruh berkas dari pertemuan 10 ke direktori pertemuan 11 sebagai bahan awal pengerjaan. Kemudian membuka aplikasi melalui browser untuk memastikan tampilan dan fitur masih berjalan seperti pada hasil pertemuan sebelumnya.
 
-```
-pertemuan-11/
-├── index.php      (dimodifikasi pada P11)
-├── fungsi.php
-├── koneksi.php    (baru pada P11)
-├── script.js
-├── style.css
-├── README.md
-├── db_pwd_2622500042.sql
-└── img/
-    └── foto-profil.jpg
-```
+2. Mempersiapkan folder dan lingkungan kerja P11
 
-## B. Persiapan
+Membuat serta memeriksa kelengkapan direktori pertemuan 11. Pengujian dilakukan dengan menjalankan Laragon dan memastikan layanan Apache serta MySQL berada dalam kondisi aktif.
 
-### B.1 Baseline
+3. Memastikan database dan tabel kontak sudah tersedia
 
-- Artefak `pertemuan-10` disalin ke `pertemuan-11`.
-- Hasil pemeriksaan: tampilan profil, navigasi, dan formulir Kontak tampil seperti P10.
-- Kendala: saat alamat dibuka tanpa `index.php`, yang tampil halaman "Hello World". Penyebabnya berkas `index.html` yang tidak termasuk struktur P11. Alamat yang dipakai untuk pengujian adalah yang berakhir dengan `index.php`, dan `index.html` dihapus.
+Memeriksa database db_pwd_2611500023 beserta tabel tbl_kontak_2611500023 melalui PhpMyAdmin. Selanjutnya mengecek sembilan kolom, yaitu id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan, serta memastikan data dapat dilihat melalui menu Browse.
 
-### B.2 Lingkungan
+4. Membuat file koneksi.php untuk P11
 
-- Laragon dijalankan (Start All); Apache dan MySQL berjalan.
-- Repositori berada di `C:\Users\Hype AMD\OneDrive\Documents\2622500042-PWD-SI1J-2526O`, di luar `C:\laragon\www`. Agar dapat diakses melalui `localhost/pwd/...`, dibuat junction:
-  `mklink /J "C:\laragon\www\PWD\2622500042-PWD-SI1J-2526O" "C:\Users\Hype AMD\OneDrive\Documents\2622500042-PWD-SI1J-2526O"`
-- Folder lama dengan nama yang sama diganti nama menjadi `...-lama` sebelum junction dibuat.
+Menambahkan file koneksi.php sebagai tempat pengaturan hubungan antara PHP dan MySQL. Pengujian dilakukan dengan memastikan file tersebut berada di dalam folder pertemuan-11 dan satu direktori dengan index.php.
 
-### B.3 Basis Data dan Tabel
+5. Mengisi konfigurasi koneksi database
 
-- Database: `db_pwd_2622500042`; tabel: `tbl_kontak_2622500042`.
-- Struktur: 9 kolom (id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan).
-- Kendala: impor pertama gagal dengan galat `#1046 - No database selected` karena dijalankan dari tingkat server.
-- Solusi: database dibuat terlebih dahulu, dipilih, lalu berkas `db_pwd_2622500042.sql` diimpor dari tab Import di dalam database. Impor berhasil dan tabel muncul.
+Menuliskan empat parameter koneksi pada file koneksi.php, meliputi host, username, password, dan nama database. Kemudian memeriksa kembali setiap nilai agar sesuai dengan konfigurasi database yang digunakan pada P10.
 
-## D. Berkas Koneksi PHP-MySQL
+6. Mengatur konfigurasi laporan kesalahan MySQLi
 
-### D.1-D.4 Pembuatan koneksi.php
+Menambahkan pengaturan mysqli_report(MYSQLI_REPORT_OFF); setelah deklarasi parameter koneksi. Pengujian dilakukan dengan memeriksa ketepatan penulisan fungsi dan konstanta agar pengaturan dapat digunakan dengan benar.
 
-- Berkas `koneksi.php` dibuat sejajar dengan `index.php`.
-- Parameter: host `localhost`, user `root`, password kosong, database `db_pwd_2622500042`.
-- Menggunakan `mysqli_report(MYSQLI_REPORT_OFF)`, `mysqli_connect()`, dan pemeriksaan `if (!$koneksi)` dengan `die("Koneksi ke basis data gagal.")`.
+7. Membangun proses koneksi PHP dengan MySQL
 
-### D.5 Uji keberhasilan koneksi
+Mengimplementasikan fungsi mysqli_connect() pada file koneksi.php berdasarkan parameter yang sudah disiapkan. Setelah itu, memeriksa susunan kode mulai dari konfigurasi koneksi, pengaturan laporan kesalahan, hingga kondisi untuk menangani koneksi yang tidak berhasil.
 
-- Dibuat berkas sementara `uji_koneksi.php`.
-- Hasil: halaman menampilkan "Koneksi ke basis data berhasil."
+8. Melakukan percobaan koneksi menggunakan file uji
 
-### D.6 Uji kegagalan koneksi
+Membuat file sementara bernama uji_koneksi.php untuk mengetahui apakah PHP sudah terhubung dengan MySQL. Pengujian dinyatakan berhasil apabila halaman menampilkan tulisan Koneksi ke basis data berhasil. Setelah selesai, file pengujian dihapus dari direktori proyek.
 
-- `$database` diubah sementara menjadi `db_tidak_tersedia`.
-- Hasil: tampil Warning "Unknown database" dan pesan "Koneksi ke basis data gagal."
-- `$database` dikembalikan ke `db_pwd_2622500042`; pesan berhasil muncul kembali.
+9. Memastikan penanganan koneksi yang mengalami kegagalan
 
-### D.7 Penutup tahap koneksi
+Melakukan pengujian dengan mengubah sementara parameter database menjadi nama yang tidak sesuai. Kemudian mengakses halaman untuk melihat apakah pesan Koneksi ke basis data gagal ditampilkan. Setelah pengujian, mengembalikan nama database ke konfigurasi yang benar dan memeriksa kembali koneksinya.
 
-- `uji_koneksi.php` dihapus; `koneksi.php` berisi kode akhir yang benar.
+10. Menyiapkan pemanggilan file koneksi
 
-## E. Integrasi Koneksi ke Halaman Utama
+Menambahkan pemanggilan file koneksi.php menggunakan require_once(). Pengujian dilakukan dengan memastikan nama file sudah benar dan lokasinya dapat dijangkau dari index.php.
 
-- `index.php` memuat `fungsi.php` dan `koneksi.php` menggunakan `require_once()`.
-- `session_start()` dimatikan (diberi komentar) pada P11.
-- Hasil uji: halaman utama tampil tanpa pesan "Koneksi ke basis data gagal."
+11. Menghubungkan file koneksi dengan halaman utama
 
-## F. Operasi READ
+Memasukkan perintah require_once("koneksi.php"); ke dalam file index.php bersama pemanggilan fungsi.php. Selanjutnya memeriksa kembali penulisan nama file agar kedua berkas dapat dimuat tanpa kesalahan.
 
-- Kueri: `SELECT * FROM tbl_kontak_2622500042`, dijalankan dengan `mysqli_query()`.
-- Pemeriksaan: jika kueri gagal, `die("Kueri SELECT gagal dijalankan.")`.
-- Hasil diambil dengan `mysqli_fetch_assoc()` dalam perulangan `while` dan disimpan ke larik `$dataKontak`.
-- Uji kueri gagal: nama tabel diubah sementara menjadi `tbl_tabel_tidak_tersedia`; tampil "Kueri SELECT gagal dijalankan." Nama tabel kemudian dikembalikan dan data tampil kembali.
-- Pemeriksaan `var_dump($dataKontak)`: jumlah elemen dan nilai sesuai dengan data di phpMyAdmin (5 baris), setiap elemen memiliki indeks sesuai nama kolom. Kode `var_dump` dikembalikan menjadi komentar setelah pemeriksaan.
+12. Memeriksa urutan penggunaan variabel koneksi
 
-## G. Menampilkan Data dari Basis Data
+Meninjau hubungan antara index.php dan koneksi.php untuk memastikan variabel $koneksi sudah tersedia sebelum digunakan dalam proses pengambilan data. Pemeriksaan kegagalan koneksi juga dipastikan tetap berada pada file koneksi.php.
 
-- Bagian hasil kontak pada P10 (data session) diganti dengan data dari `$dataKontak`, ditampilkan dengan `foreach` di dalam `<article id="hasilKontak">`.
-- Keluaran diamankan dengan `bersihkan()` (`htmlspecialchars()`); atribut `pesan` memakai `nl2br(bersihkan(...))`.
-- Kondisi data kosong ditangani dengan `if (count($dataKontak) > 0)` dan `else`.
-- Uji data ada: seluruh data kontak tampil sesuai isi tabel.
-- Uji tabel kosong: tabel dikosongkan dengan `TRUNCATE`; tampil "Belum ada data kontak yang tersimpan."
-- Data dikembalikan dengan perintah `INSERT` melalui tab SQL ("5 rows inserted"); kelima data tampil kembali setelah halaman direfresh.
+13. Mencoba integrasi koneksi pada halaman P11
 
-## H. Ekspor Basis Data
+Membuka halaman utama melalui browser setelah kedua file berhasil dihubungkan. Pengujian dilakukan untuk memastikan halaman dapat dimuat dengan normal dan tidak menampilkan pesan kegagalan koneksi database.
 
-- Database `db_pwd_2622500042` diekspor melalui phpMyAdmin (metode Quick, format SQL).
-- Hasil ekspor menimpa `pertemuan-11/db_pwd_2622500042.sql`; berkas berisi `CREATE TABLE` dan `INSERT INTO` (5 baris data).
+14. Menyiapkan perintah SELECT untuk membaca data kontak
 
-## Catatan
+Menentukan perintah SQL pada variabel $sql untuk mengambil seluruh isi tabel tbl_kontak_2622500042. Kemudian mencocokkan nama tabel dengan yang tersedia di database db_pwd_2622500042 melalui PhpMyAdmin.
 
-- P11 hanya mencakup operasi READ. Formulir Kontak belum menyimpan data ke basis data; penyimpanan data (INSERT) dibahas pada pertemuan berikutnya.
+15. Menjalankan pembacaan data menggunakan MySQLi
 
-## Riwayat Commit
+Menggunakan fungsi mysqli_query() untuk menjalankan perintah SELECT dengan bantuan variabel $koneksi. Pengujian dilakukan dengan memeriksa kesesuaian variabel koneksi, perintah SQL, dan nama variabel hasil kueri.
 
-| Tahap | Pesan commit                                                                    |
-| ----- | ------------------------------------------------------------------------------- |
-| B.1   | menyalin artefak pertemuan-10 ke pertemuan-11 sebagai baseline                  |
-| B.2   | menyiapkan direktori dan lingkungan pengembangan pertemuan-11                   |
-| B.3   | memeriksa kesiapan basis data dan tabel kontak P11                              |
-| D.5   | menguji koneksi dari PHP ke MySQL dengan file sementara Bernama uji_koneksi.php |
-| D.6   | menguji penanganan kegagalan koneksi PHP-MySQL                                  |
-| D.7   | menyelesaikan dan mendokumentasikan tahap koneksi PHP-MySQL                     |
-| E     | mengintegrasikan berkas koneksi pada index P11                                  |
-| F.4   | menambahkan pemeriksaan kegagalan kueri SELECT                                  |
-| F.6   | memeriksa hasil pengambilan data kontak                                         |
-| G     | Menampilkan data kontak dari basis data                                         |
-| H     | Menambahkan ekspor basis data praktikum                                         |
+16. Menambahkan pemeriksaan apabila SELECT mengalami kesalahan
+
+Menguji kondisi ketika proses pembacaan data tidak berhasil dengan mengganti nama tabel sementara menjadi tbl_kontak_tidak_tersedia. Setelah aplikasi dibuka melalui browser, memastikan pesan Kueri SELECT gagal dijalankan muncul. Kemudian mengembalikan nama tabel ke tbl_kontak_2622500042.
+
+17. Mengolah hasil pembacaan data dari database
+
+Menggunakan mysqli_fetch_assoc() untuk mengambil baris hasil kueri dalam bentuk array asosiatif. Setiap baris yang diperoleh kemudian dimasukkan ke dalam array $dataKontak agar dapat diproses dan ditampilkan pada halaman.
+
+18. Memeriksa isi array hasil SELECT
+
+Melakukan pemeriksaan sementara menggunakan var_dump() terhadap variabel $dataKontak. Tujuannya untuk mengetahui apakah data kontak berhasil diambil dari database. Setelah hasilnya diperiksa, kode pengujian sementara dihilangkan kembali.
+
+19. Menampilkan seluruh informasi kontak pada website
+
+Memastikan tabel database sudah memiliki data, kemudian mengakses halaman pertemuan 11 melalui browser. Memeriksa apakah seluruh informasi kontak dapat ditampilkan pada bagian Data Kontak dari Basis Data, termasuk kesesuaian setiap kolom dan format pesan yang memiliki baris baru. Selanjutnya mengosongkan isi tabel tanpa menghapus strukturnya untuk memastikan pesan Belum ada data kontak yang tersimpan dapat muncul. Setelah pengujian selesai, mengembalikan data awal ke dalam tabel melalui fasilitas SQL di PhpMyAdmin.
+
+20. Menyimpan hasil ekspor database praktikum
+
+Melakukan ekspor database ke dalam berkas berekstensi .sql. Kemudian membuka berkas tersebut menggunakan VS Code untuk memeriksa apakah perintah pembuatan tabel tbl_kontak_2611500023 serta perintah penyimpanan data kontak sudah tercantum di dalamnya.
