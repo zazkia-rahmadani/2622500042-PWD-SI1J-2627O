@@ -2,7 +2,7 @@
 
 Mata Kuliah : Pemrograman Web Dasar (IS205)
 Mahasiswa : ZAZKIA RAHMADANI (2622500042)
-Repositori : 2622500042-PWD-SI1J-2526O
+Repositori : 2622500042-PWD-SI1J-2627O
 
 ## Ringkasan
 
@@ -63,7 +63,7 @@ sisi peladen, pola Post-Redirect-Get (PRG), flash message, dan old input berbasi
 
 ## E. Penyimpanan Data dengan MySQLi Prepared Statement
 
-- Kueri: `INSERT INTO tbl_kontak_2622500042 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+- Kueri: `INSERT INTO tbl_kontak_2622500051 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?)` (8 kolom, 8 placeholder; `id` tidak disertakan karena AUTO_INCREMENT).
 - Urutan fungsi: `mysqli_prepare()`, `mysqli_stmt_bind_param()` dengan tipe `"ssisssss"`
   (semester bertipe integer), `mysqli_stmt_execute()`, lalu `mysqli_stmt_close()`.
